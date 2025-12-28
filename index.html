@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>University Front Page Generator</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="body">
+
+<h1>University Front Page PDF Generator</h1>
+
+<!-- Form Section -->
+<div class="form">
+  <input id="studentNameInput" placeholder="Student Name">
+  <input id="studentIdInput" placeholder="Student ID">
+  <input id="courseNameInput" placeholder="Course Name">
+  <input id="courseCodeInput" placeholder="Course Code">
+  <input id="facultyNameInput" placeholder="Faculty Name">
+
+  <!-- Designation Dropdown -->
+  <select id="designationSelect">
+    <option value="">--Select Designation--</option>
+    <option value="Adjunct Lecturer">Adjunct Lecturer</option>
+    <option value="Assistant">Assistant</option>
+    <option value="Lecturer">Lecturer</option>
+    <option value="Professor">Professor</option>
+  </select>
+
+  <!-- Department Dropdown -->
+  <select id="deptSelect">
+    <option value="">--Select Department--</option>
+    <option value="Dept. of CSE">Dept of CSE</option>
+    <option value="Dept. of EEE">Dept of EEE</option>
+    <option value="Dept. of BBA">Dept of BBA</option>
+    <option value="Dept. of Civil">Dept of Civil</option>
+  </select>
+
+  <input id="reportTitleInput" placeholder="Report / Project Title">
+  <input type="date" id="dateInput" placeholder="Date">
+</div>
+
+<button onclick="generatePDF()">Generate PDF</button>
+
+<hr>
+
+<!-- Front Page Preview -->
+
+<div class="bo">
+  <div id="frontPage" class="pdf-page">
+  <div class="header">
+    <img src="logo.png" class="logo" alt="Logo">
+    <h1 class="university">Leading University</h1>
+    <h2 class="faculty">Department of Computer Science & Engineering</h2>
+  </div>
+
+  <div class="student-info">
+    <div class="info-row">
+      <span class="label">Course Name</span>
+      <span class="colon">:</span>
+      <span class="value" id="courseName"></span>
+    </div>
+    <div class="info-row">
+      <span class="label">Course Code</span>
+      <span class="colon">:</span>
+      <span class="value" id="courseCode"></span>
+    </div>
+    <div class="info-row">
+      <span class="label">Title</span>
+      <span class="colon">:</span>
+      <span class="value" id="reportTitle"></span>
+    </div>
+
+    <div class="kar"><h2>Submitted TO:</h2></div>
+
+    <div class="info-row">
+      <span class="label">Name</span>
+      <span class="colon">:</span>
+      <span class="value" id="facultyName"></span>
+    </div>
+    <div class="info-row">
+      <span class="label">Designation</span>
+      <span class="colon">:</span>
+      <span class="value" id="designation"></span>
+    </div>
+    <div class="info-row">
+      <span class="label">Department</span>
+      <span class="colon">:</span>
+      <span class="value" id="dept"></span>
+    </div>
+
+    <div class="kar"><h2>Submitted By:</h2></div>
+  </div>
+
+  <div class="fff"> 
+    <table class="tb">
+      <tr>
+        <th>Student Name</th>
+        <th>Student ID</th>
+        <th>Department</th>
+        <th>Section</th>
+        <th>Batch</th>
+      </tr>
+      <tr>
+        <td><span class="value" id="studentName"></span></td>
+        <td><span class="value" id="studentId"></span></td>
+        <td>Dept. of CSE</td>
+        <td>F</td>
+        <td>62</td>
+      </tr>
+    </table>
+
+    <div class="d">
+ 
+        <span class="label">Submission Date:</span>
+
+        <span class="value" id="date"></span>
+
+    </div>
+  </div>
+</div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
