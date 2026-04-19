@@ -9,53 +9,62 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
-<body class="body">
+<body>
+<div class="ui">
+<h1> Front Page PDF</h1>
+<!-- Open Button -->
+<button onclick="openForm()" class="open-btn">Edit CP</button>
 
-<h1>University Front Page PDF Generator</h1>
+<!-- Popup Modal -->
+<div id="formModal" class="modal">
 
-<!-- Form Section -->
-<div class="form">
-  <input id="studentNameInput" placeholder="Student Name">
-  <input id="studentIdInput" placeholder="Student ID">
-  <input id="courseNameInput" placeholder="Course Name">
-  <input id="courseCodeInput" placeholder="Course Code">
-  <input id="facultyNameInput" placeholder="Faculty Name">
+  <div class="modal-content">
 
-  <!-- Designation Dropdown -->
-  <select id="designationSelect">
-    <option value="">--Select Designation--</option>
-    <option value="Adjunct Lecturer">Adjunct Lecturer</option>
-    <option value="Assistant">Assistant</option>
-    <option value="Lecturer">Lecturer</option>
-    <option value="Professor">Professor</option>
-  </select>
+    <span class="close" onclick="closeForm()">&times;</span>
 
-  <!-- Department Dropdown -->
-  <select id="deptSelect">
-    <option value="">--Select Department--</option>
-    <option value="Dept. of CSE">Dept of CSE</option>
-    <option value="Dept. of EEE">Dept of EEE</option>
-    <option value="Dept. of BBA">Dept of BBA</option>
-    <option value="Dept. of Civil">Dept of Civil</option>
-  </select>
+    <h2>Fill  Details</h2>
 
-  <input id="reportTitleInput" placeholder="Report / Project Title">
-  <input type="date" id="dateInput" placeholder="Date">
+    <div class="form-vertical">
+
+      <input id="studentNameInput" placeholder="Student Name">
+      <input id="studentIdInput" placeholder="Student ID">
+      <input id="studentsectionInput" placeholder="Section">
+      <input id="studentbatchInput" placeholder="Batch">
+<input list="courseList" id="courseNameInput" placeholder="Select or type course name" /> <datalist id="courseList"> <option value="Computer Architecture and Design"> <option value="Data Communications"> <option value="Numerical Methods"> <option value="Numerical Methods Sessional"> <option value="Smartphone Application Development"> <option value="Sustainable Development"> <option value="Principles of Accounting"> <option value="Computer Networks"> <option value="Computer Networks Sessional"> <option value="Project 1"> <option value="Microprocessor, Assembly Language and Computer Interfacing"> <option value="Microprocessor, Assembly Language and Computer Interfacing Sessional"> <option value="Introduction to Management"> <option value="Information Security and Cryptography"> <option value="Research Methodology"> <option value="Operating System"> <option value="Operating System Sessional"> <option value="Machine Learning"> <option value="Machine Learning Sessional"> <option value="Cloud Computing"> <option value="Computer Graphics"> <option value="Computer Graphics Sessional"> <option value="Project/Thesis II Part -2"> </datalist>      <input id="courseCodeInput" placeholder="Course Code">
+      <input id="facultyNameInput" placeholder="Faculty Name">
+
+      <select id="designationSelect">
+<option value="">--Select Designation--</option> <option value="Adjunct Lecturer">Adjunct Lecturer</option> <option value="Adjunct Faculty">Adjunct Faculty</option> <option value="Assistant Professor">Assistant Professor</option> <option value="Lecturer">Lecturer</option> <option value="Professor">Professor</option> <option value="Associate Professor">Associate Professor</option>
+      </select>
+
+      <select id="deptSelect">
+        <option value="Dept. of CSE" selected>Dept of CSE</option>
+        <option>Dept of EEE</option>
+        <option>Dept of BBA</option>
+        option value="Dept. of Civil">Dept of Civil</option> <option value="Dept. of English">Dept of English</option> <option value="Dept. of Law">Dept of Law</option>
+      </select>
+
+      <input id="reportTitleInput" placeholder="Report Title">
+      <input type="date" id="dateInput">
+
+      <button class="btn" onclick="generatePDF()">Generate PDF</button>
+
+    </div>
+
+  </div>
 </div>
-
-<button onclick="generatePDF()">Generate PDF</button>
-
-<hr>
-
 <!-- Front Page Preview -->
 
 <div class="bo">
+  
   <div id="frontPage" class="pdf-page">
-  <div class="header">
-    <img src="logo.png" class="logo" alt="Logo">
-    <h1 class="university">Leading University</h1>
-    <h2 class="faculty">Department of Computer Science & Engineering</h2>
-  </div>
+    <div class="header">
+      <img src="logo.png" class="logo" alt="Logo">
+      <h1 class="university">Leading University</h1>
+      <h2 class="faculty">Department of Computer Science & Engineering</h2>
+    </div>
+
+
 
   <div class="student-info">
     <div class="info-row">
@@ -74,7 +83,8 @@
       <span class="value" id="reportTitle"></span>
     </div>
 
-    <div class="kar"><h2>Submitted TO:</h2></div>
+    <div class="kar"><h2>Submitted To:</h2></div>
+    <div class="underline"></div>
 
     <div class="info-row">
       <span class="label">Name</span>
@@ -93,25 +103,45 @@
     </div>
 
     <div class="kar"><h2>Submitted By:</h2></div>
+    <div class="underline"></div>
   </div>
 
   <div class="fff"> 
-    <table class="tb">
-      <tr>
-        <th>Student Name</th>
-        <th>Student ID</th>
-        <th>Department</th>
-        <th>Section</th>
-        <th>Batch</th>
-      </tr>
-      <tr>
-        <td><span class="value" id="studentName"></span></td>
-        <td><span class="value" id="studentId"></span></td>
-        <td>Dept. of CSE</td>
-        <td>F</td>
-        <td>62</td>
-      </tr>
-    </table>
+<div class="student-box">
+
+  <div class="row">
+    <span class="label">Student Name</span>
+    <span class="colon">:</span>
+    <span class="value"  id="studentName"></span>
+  </div>
+
+  <div class="row">
+    <span class="label">Department</span>
+    <span class="colon">:</span>
+    <span class="value" >Dept. of CSE</span>
+  </div>
+  <div class="row">
+    <span class="label">Batch</span>
+    <span class="colon">:</span>
+    <span class="value" id="studentBatch"></span>
+  </div>
+
+
+
+
+  <div class="row">
+    <span class="label">Section</span>
+    <span class="colon">:</span>
+    <span class="value" id="studentsection"></span>
+  </div>
+
+  <div class="row">
+    <span class="label">Student ID</span>
+    <span class="colon">:</span>
+    <span class="value" id="studentId"></span>
+  </div>
+
+</div>
 
     <div class="d">
  
@@ -121,8 +151,19 @@
 
     </div>
   </div>
+ 
+
+
+
+
 </div>
+
+  <footer>
+    <p>Devlop By Sunny</p>
+    <p>Dept of CSE</p>
+  </footer>
 </div>
+
 
 
 <script src="script.js"></script>
